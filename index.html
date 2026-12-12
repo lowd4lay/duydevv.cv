@@ -1,11 +1,983 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>duydevv.cv</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duy Dev (duydevv.cv) — Creative Developer &amp; Web Builder</title>
+  <meta name="description" content="Trang cá nhân và portfolio tương tác của Duy Dev tại duydevv.cv — phát triển web hiện đại, giao diện sáng tạo, hiệu năng cao và bảo mật đám mây." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://duydevv.cv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://duydevv.cv/" />
+  <meta property="og:title" content="Duy Dev (duydevv.cv) — Creative Developer &amp; Web Builder" />
+  <meta property="og:description" content="Portfolio tương tác, dự án web sáng tạo và terminal trải nghiệm trực tiếp tại duydevv.cv." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Duy Dev",
+    "url": "https://duydevv.cv/",
+    "description": "Portfolio tương tác và không gian sáng tạo web của Duy Dev."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-card: rgba(13, 19, 36, 0.68);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --radius: 20px;
+    }
+
+    [data-theme="violet"] {
+      --accent: #c084fc;
+      --accent-2: #f472b6;
+      --accent-glow: rgba(192, 132, 252, 0.28);
+    }
+
+    [data-theme="emerald"] {
+      --accent: #34d399;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(52, 211, 153, 0.28);
+    }
+
+    [data-theme="amber"] {
+      --accent: #fbbf24;
+      --accent-2: #fb7185;
+      --accent-glow: rgba(251, 191, 36, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Animated ambient gradient orbs */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.34;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+      transition: background 0.6s ease;
+    }
+
+    .orb-1 {
+      width: 460px; height: 460px;
+      top: -120px; left: -80px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 520px; height: 520px;
+      bottom: -160px; right: -100px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 45px) scale(1.12); }
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 8, 17, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-pills {
+      display: flex;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover { transform: scale(1.2); }
+    .theme-btn.active { border-color: #fff; transform: scale(1.15); }
+    .theme-btn[data-set="cyan"] { background: #38bdf8; }
+    .theme-btn[data-set="violet"] { background: #c084fc; }
+    .theme-btn[data-set="emerald"] { background: #34d399; }
+    .theme-btn[data-set="amber"] { background: #fbbf24; }
+
+    /* Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 90px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 18px;
+    }
+
+    .badge .live {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .typing-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      color: var(--accent);
+      min-height: 28px;
+      margin-bottom: 18px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 4px;
+      animation: blink 0.9s steps(2) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040711;
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px var(--accent-glow);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Terminal */
+    .terminal {
+      background: rgba(8, 12, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .term-dots { display: flex; gap: 7px; }
+    .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .term-dots span:nth-child(1) { background: #ef4444; }
+    .term-dots span:nth-child(2) { background: #f59e0b; }
+    .term-dots span:nth-child(3) { background: #22c55e; }
+
+    .term-body {
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .term-line { white-space: pre-wrap; word-break: break-word; }
+    .term-cmd { color: var(--accent); }
+    .term-out { color: #cbd5e1; }
+    .term-ok { color: #34d399; }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+
+    .term-prompt { color: var(--accent); user-select: none; }
+
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Section headings */
+    .section-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* Bento Grid with Spotlight + Tilt */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .project-link:hover { text-decoration: underline; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding-top: 16px; }
+      .span-7, .span-5, .span-4, .span-8 { grid-column: span 12; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to duydevv.cv</h1>
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>duydevv.cv</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#projects">Dự án</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+        <div class="theme-pills" title="Đổi màu chủ đạo">
+          <button class="theme-btn active" data-set="cyan" aria-label="Cyan theme"></button>
+          <button class="theme-btn" data-set="violet" aria-label="Violet theme"></button>
+          <button class="theme-btn" data-set="emerald" aria-label="Emerald theme"></button>
+          <button class="theme-btn" data-set="amber" aria-label="Amber theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="live"></span> Online · Protected by Cloudflare</div>
+        <h1>Xin chào, mình là <span class="gradient-text">Duy Dev</span></h1>
+        <div class="typing-line"><span id="typed"></span><span class="cursor-blink"></span></div>
+        <p class="hero-desc">
+          Xây dựng sản phẩm web tốc độ cao, giao diện tương tác mượt mà và hạ tầng bảo mật đám mây. Di chuột hoặc bấm vào nền để tương tác với mạng hạt, hoặc gõ lệnh trực tiếp vào terminal bên cạnh.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">Khám phá dự án ↓</a>
+          <button class="btn btn-ghost" id="matrix-toggle" type="button">⚡ Bật/Tắt Matrix Mode</button>
+          <a class="btn btn-ghost" href="https://github.com/lowd4lay" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Interactive Terminal">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span>duydevv@cloud:~</span>
+          <span id="clock">--:--:--</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-line term-ok">Welcome to duydevv.cv interactive shell v2.0</div>
+          <div class="term-line term-out">Gõ <strong>help</strong> hoặc bấm nút gợi ý bên dưới để thử nghiệm.</div>
+        </div>
+        <form class="term-input-row" id="term-form" autocomplete="off">
+          <span class="term-prompt">$</span>
+          <input class="term-input" id="term-input" type="text" placeholder="Nhập lệnh: help, about, skills, matrix..." aria-label="Terminal command" />
+        </form>
+        <div class="term-chips">
+          <button class="chip" type="button" data-cmd="about">about</button>
+          <button class="chip" type="button" data-cmd="skills">skills</button>
+          <button class="chip" type="button" data-cmd="projects">projects</button>
+          <button class="chip" type="button" data-cmd="matrix">matrix</button>
+          <button class="chip" type="button" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2 class="section-title"><span>01.</span> Không gian &amp; Công nghệ</h2>
+      <div class="bento">
+        <article class="card tilt span-7">
+          <h3>Tư duy sản phẩm &amp; Hiệu năng</h3>
+          <p>
+            Tập trung vào trải nghiệm người dùng mượt mà, thiết kế hiện đại, tối ưu SEO chuẩn Google và bảo vệ toàn diện với Cloudflare Edge Security.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">JavaScript / TypeScript</span>
+            <span class="tag">React / Next.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Cloudflare WAF</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+        </article>
+
+        <article class="card tilt span-5">
+          <h3>Trạng thái hệ thống</h3>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num">99.9%</div>
+              <div class="stat-label">Edge Uptime</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">TLS 1.3</div>
+              <div class="stat-label">HTTPS Encryption</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">HTTP/3</div>
+              <div class="stat-label">QUIC Enabled</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">WAF</div>
+              <div class="stat-label">4 Custom Rules</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2 class="section-title"><span>02.</span> Dự án nổi bật</h2>
+      <div class="bento">
+        <article class="card tilt span-4">
+          <h3>duydevv.cv <span>✦</span></h3>
+          <p>Portfolio tương tác với nền hạt Canvas, hiệu ứng 3D tilt, đổi màu chủ đạo tức thì và terminal tích hợp ngay trên trình duyệt.</p>
+          <a class="project-link" href="https://github.com/lowd4lay/duydevv.cv" target="_blank" rel="noopener">Xem mã nguồn →</a>
+        </article>
+
+        <article class="card tilt span-4">
+          <h3>Cloudflare Shield <span>🛡</span></h3>
+          <p>Bộ cấu hình bảo mật tầng Edge chống bot giả mạo, lọc VPN/Proxy và tăng tốc tải trang toàn cầu qua CDN.</p>
+          <a class="project-link" href="#about">Chi tiết hạ tầng →</a>
+        </article>
+
+        <article class="card tilt span-4">
+          <h3>Interactive Lab <span>⚡</span></h3>
+          <p>Thử nghiệm hiệu ứng đồ họa Canvas 60fps, giao diện Glassmorphism và trải nghiệm tương tác không cần thư viện nặng.</p>
+          <button class="project-link" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit;" id="spark-btn" type="button">Bắn pháo hạt ngay →</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="card tilt span-12" style="text-align:center; padding: 36px 24px;">
+        <h2 style="font-size:1.75rem; margin-bottom:10px;">Kết nối cùng Duy Dev</h2>
+        <p style="max-width:520px; margin:0 auto 22px;">
+          Có ý tưởng web thú vị hoặc muốn hợp tác xây dựng dự án mới? Ghé GitHub hoặc nhắn tin ngay nhé.
+        </p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://github.com/lowd4lay" target="_blank" rel="noopener">GitHub @lowd4lay</a>
+          <a class="btn btn-ghost" href="#top">Lên đầu trang ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> <strong>duydevv.cv</strong> · Crafted with creative effects &amp; hosted on <a href="https://github.com/lowd4lay/duydevv.cv" target="_blank" rel="noopener">GitHub Pages</a>.
+  </footer>
+
+  <script>
+    // Year & live clock
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const clockEl = document.getElementById('clock');
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString('vi-VN', { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Theme switcher
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    function setTheme(name) {
+      if (name === 'cyan') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', name);
+      themeBtns.forEach(b => b.classList.toggle('active', b.dataset.set === name));
+    }
+    themeBtns.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.set)));
+
+    // Typing effect
+    const phrases = [
+      'Creative Web Developer',
+      'UI/UX & Interactive Motion',
+      'Cloudflare & Edge Security',
+      'Building fast, clean experiences'
+    ];
+    const typedEl = document.getElementById('typed');
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const current = phrases[pIdx];
+      typedEl.textContent = current.slice(0, cIdx);
+      if (!deleting && cIdx < current.length) {
+        cIdx++;
+        setTimeout(typeLoop, 62);
+      } else if (!deleting && cIdx === current.length) {
+        deleting = true;
+        setTimeout(typeLoop, 1700);
+      } else if (deleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(typeLoop, 32);
+      } else {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        setTimeout(typeLoop, 280);
+      }
+    }
+    typeLoop();
+
+    // Spotlight + 3D Tilt cards
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        const rx = ((y / rect.height) - 0.5) * -6;
+        const ry = ((x / rect.width) - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Interactive Terminal
+    const termBody = document.getElementById('term-body');
+    const termForm = document.getElementById('term-form');
+    const termInput = document.getElementById('term-input');
+    let matrixMode = false;
+
+    function addLine(text, cls = 'term-out') {
+      const div = document.createElement('div');
+      div.className = 'term-line ' + cls;
+      div.textContent = text;
+      termBody.appendChild(div);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    function runCommand(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      addLine('$ ' + cmd, 'term-cmd');
+      if (cmd === 'help') {
+        addLine('Lệnh hỗ trợ: about | skills | projects | theme [cyan|violet|emerald|amber] | matrix | clear');
+      } else if (cmd === 'about') {
+        addLine('Duy Dev — Yêu thích sáng tạo giao diện tương tác, tối ưu tốc độ web và bảo mật Cloudflare.');
+      } else if (cmd === 'skills') {
+        addLine('Stack: HTML5, CSS3, JavaScript, TypeScript, React, Node.js, Cloudflare WAF, GitHub Pages.');
+      } else if (cmd === 'projects') {
+        addLine('1) duydevv.cv — Interactive Portfolio\n2) Cloudflare Shield — Edge Security Setup\n3) Canvas FX Lab — 60fps Particle Engine');
+      } else if (cmd.startsWith('theme')) {
+        const arg = cmd.split(/\s+/)[1];
+        if (['cyan', 'violet', 'emerald', 'amber'].includes(arg)) {
+          setTheme(arg);
+          addLine('Đã chuyển giao diện sang màu: ' + arg, 'term-ok');
+        } else {
+          addLine('Dùng: theme cyan | violet | emerald | amber');
+        }
+      } else if (cmd === 'matrix') {
+        toggleMatrix();
+        addLine(matrixMode ? 'Matrix rain: ON ⚡' : 'Matrix rain: OFF (Constellation mode)', 'term-ok');
+      } else if (cmd === 'clear') {
+        termBody.innerHTML = '';
+      } else {
+        addLine('Không tìm thấy lệnh "' + cmd + '". Gõ "help" để xem danh sách lệnh.');
+      }
+    }
+
+    termForm.addEventListener('submit', e => {
+      e.preventDefault();
+      runCommand(termInput.value);
+      termInput.value = '';
+    });
+
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => runCommand(ch.dataset.cmd));
+    });
+
+    // Interactive Canvas: Particle Constellation + Matrix Rain toggle + Click Burst
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], drops = [];
+    const mouse = { x: -9999, y: -9999 };
+
+    function getAccentHex() {
+      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38bdf8';
+    }
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const count = Math.min(85, Math.floor((W * H) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        r: Math.random() * 1.8 + 1
+      }));
+      const cols = Math.floor(W / 18);
+      drops = Array.from({ length: cols }, () => Math.random() * -50);
+    }
+
+    function spawnBurst(cx, cy) {
+      for (let i = 0; i < 16; i++) {
+        const angle = (Math.PI * 2 * i) / 16;
+        const speed = 1.4 + Math.random() * 2.4;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 2.2,
+          life: 65
+        });
+      }
+      if (particles.length > 150) particles.splice(0, particles.length - 150);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('click', e => {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+        spawnBurst(e.clientX, e.clientY);
+      }
+    });
+
+    document.getElementById('spark-btn').addEventListener('click', () => {
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45);
+    });
+
+    function toggleMatrix() {
+      matrixMode = !matrixMode;
+      ctx.clearRect(0, 0, W, H);
+    }
+    document.getElementById('matrix-toggle').addEventListener('click', toggleMatrix);
+
+    const chars = '01DUYDEVVCV<>/{}[]#$%';
+    function animate() {
+      const accent = getAccentHex();
+      if (matrixMode) {
+        ctx.fillStyle = 'rgba(5, 8, 17, 0.14)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = accent;
+        ctx.font = '14px "JetBrains Mono", monospace';
+        for (let i = 0; i < drops.length; i++) {
+          const ch = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(ch, i * 18, drops[i] * 18);
+          if (drops[i] * 18 > H && Math.random() > 0.975) drops[i] = 0;
+          drops[i] += 0.65;
+        }
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.life !== undefined) {
+            p.life--;
+            p.vx *= 0.97;
+            p.vy *= 0.97;
+            if (p.life <= 0) { particles.splice(i, 1); continue; }
+          } else {
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+          }
+
+          const dxm = mouse.x - p.x;
+          const dym = mouse.y - p.y;
+          const dm = Math.hypot(dxm, dym);
+          if (dm < 140) {
+            ctx.strokeStyle = accent;
+            ctx.globalAlpha = (1 - dm / 140) * 0.35;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          for (let j = i - 1; j >= 0; j--) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 115) {
+              ctx.strokeStyle = accent;
+              ctx.globalAlpha = (1 - dist / 115) * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.globalAlpha = p.life !== undefined ? Math.min(1, p.life / 30) : 0.7;
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    animate();
+  </script>
 </body>
-</html>
+                                                    </html>
